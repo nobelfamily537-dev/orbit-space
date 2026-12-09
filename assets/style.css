@@ -126,3 +126,49 @@ nav a.hide{display:none}
 .fig img{aspect-ratio:auto;height:auto}
 .hero-fig img{background:#eef2f8}
 .logo img{aspect-ratio:77/68}
+
+
+/* ---- responsive and card fixes ---- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%;height:auto}
+
+/* Cards hold a raw <img> with no size rule, so it painted at its natural width
+   inside a 260px column and spilled over the neighbouring card. The negative
+   margin pulls it to the card's edges while the card keeps its own padding for
+   the text, which works whether or not the card uses a .cbody wrapper. */
+.card{overflow:hidden}
+.card>img:first-child{
+  display:block;width:calc(100% + 40px);max-width:none;height:auto;
+  aspect-ratio:16/9;object-fit:cover;
+  margin:-20px -20px 14px;border:0;border-radius:0;background:#eef2f8;
+}
+.card .cbody{display:flex;flex-direction:column;gap:7px;flex:1}
+.card .cbody h3{margin:0;font-size:17px;line-height:1.32}
+.card .cbody p{margin:0;font-size:14px;line-height:1.6}
+
+/* min() stops a track from forcing the grid wider than the screen */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+
+/* long words and wide tables were pushing the page sideways on phones */
+.wrap,.narrow,article,.post{max-width:100%}
+article p,article li,.post p,.post li{overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;max-width:100%}
+
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .hero-fig img{max-height:none;border-radius:14px}
+  .fig img{border-radius:12px}
+  h1{font-size:clamp(26px,7vw,38px)}
+  .grid{gap:14px}
+  .card>img:first-child{margin:-16px -16px 12px;width:calc(100% + 32px)}
+}
+
+/* the header is a single flex row, so on a phone the links and the language
+   toggle ran off the right edge. Wrap them onto a second row instead. */
+@media(max-width:680px){
+  header .bar{flex-wrap:wrap;row-gap:10px}
+  header nav{width:100%;margin-left:0;flex-wrap:wrap;gap:14px;justify-content:flex-start}
+  header nav a{font-size:13.5px}
+  .lang{margin-left:auto}
+}

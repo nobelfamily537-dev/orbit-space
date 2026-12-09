@@ -149,6 +149,45 @@ nav a.hide{display:none}
 .fig img{aspect-ratio:auto;height:auto}
 .hero-fig img{background:#eef2f8}
 .logo img{aspect-ratio:77/68}
+
+/* ---- responsive fixes ---- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%;height:auto}
+
+/* Cards hold a raw <img> with no size rule of its own, so it painted at its
+   natural width inside a 260px column and spilled over the next card. The
+   negative margin pulls it flush to the card edges while the card keeps its
+   padding for the text, which works with or without a .cbody wrapper. */
+.card{overflow:hidden}
+.card>img:first-child{
+  display:block;width:calc(100% + 40px);max-width:none;height:auto;
+  aspect-ratio:16/9;object-fit:cover;
+  margin:-20px -20px 14px;border:0;border-radius:0;background:#eef2f8;
+}
+
+/* min() stops a track from forcing the grid wider than the screen */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+
+/* long words and wide tables pushed the page sideways on phones */
+.wrap,.narrow,article,.post{max-width:100%}
+article p,article li,.post p,.post li{overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;max-width:100%}
+
+/* the header is one flex row, so links and the language toggle ran off the
+   right edge on a phone */
+@media(max-width:680px){
+  header .bar{flex-wrap:wrap;row-gap:10px}
+  header nav{width:100%;margin-left:0;flex-wrap:wrap;gap:14px;justify-content:flex-start}
+  header nav a{font-size:13.5px}
+  .lang{margin-left:auto}
+  .wrap{padding:0 16px}
+  .hero-fig img{max-height:none;border-radius:14px}
+  .fig img{border-radius:12px}
+  .grid{gap:14px}
+  .card>img:first-child{margin:-16px -16px 12px;width:calc(100% + 32px)}
+  h1{font-size:clamp(25px,7vw,36px)}
+}
 </style>
 <script>
 /* Load third-party tags only after the page is usable.
